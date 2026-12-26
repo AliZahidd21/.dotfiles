@@ -1,0 +1,30 @@
+{
+  "manifest_version": 3,
+  "name": "Minimal Obsidian Sage",
+  "version": "1.0",
+  "description": "Minimal dark monochrome-sage Chrome theme harmonized with GTK, Kitty, and Hyprland.",
+  "theme": {
+    "colors": {
+      "frame": [14, 15, 17],
+      "frame_inactive": [10, 11, 13],
+      "frame_incognito": [10, 11, 13],
+      "frame_incognito_inactive": [8, 9, 10],
+      "toolbar": [21, 22, 25],
+      "tab_text": [242, 244, 242],
+      "tab_background_text": [124, 128, 122],
+      "tab_background_text_inactive": [90, 94, 89],
+      "background_tab": [18, 19, 22],
+      "background_tab_inactive": [14, 15, 17],
+      "bookmark_text": [210, 213, 209],
+      "toolbar_button_icon": [208, 210, 207],
+      "omnibox_background": [14, 15, 17],
+      "omnibox_text": [228, 230, 228],
+      "ntp_background": [14, 15, 17],
+      "ntp_text": [228, 230, 228],
+      "ntp_link": [167, 191, 163],
+      "toolbar_top_separator": [35, 37, 40],
+      "toolbar_bottom_separator": [35, 37, 40],
+      "toolbar_vertical_separator": [45, 48, 46]
+    }
+  }
+}

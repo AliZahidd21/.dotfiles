@@ -1,0 +1,139 @@
+/* Minimal Dark Glass Qt6 / Dolphin Polish (Nautilus-inspired spacing & chrome) */
+
+QMainWindow {
+  background-color: #141518;
+  color: #e6e8e6;
+}
+
+/* Clean flat header toolbar */
+QToolBar {
+  background-color: #141518;
+  border: none;
+  border-bottom: 1px solid rgba(208, 210, 207, 0.08);
+  padding: 5px 8px;
+  spacing: 4px;
+}
+
+QToolBar::separator {
+  background-color: rgba(208, 210, 207, 0.08);
+  width: 1px;
+  margin: 6px 4px;
+}
+
+QToolButton {
+  background-color: transparent;
+  color: #d6d8d5;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  padding: 5px 8px;
+}
+
+QToolButton:hover {
+  background-color: rgba(208, 210, 207, 0.09);
+  color: #f4f6f4;
+}
+
+QToolButton:pressed,
+QToolButton:checked {
+  background-color: rgba(143, 150, 139, 0.22);
+  border-color: rgba(208, 210, 207, 0.14);
+  color: #f4f6f4;
+}
+
+/* Subtle hairline splitters instead of chunky 3D bars */
+QSplitter::handle {
+  background-color: rgba(208, 210, 207, 0.08);
+}
+
+QSplitter::handle:horizontal {
+  width: 1px;
+}
+
+QSplitter::handle:vertical {
+  height: 1px;
+}
+
+/* Dock panels (Places sidebar) — airy Nautilus look */
+QDockWidget {
+  background-color: #141518;
+  color: #d6d8d5;
+  border: none;
+}
+
+QDockWidget::title {
+  background-color: #141518;
+  padding: 6px 12px;
+  border: none;
+}
+
+/* Clean flat tabs */
+QTabBar {
+  background-color: #141518;
+  qproperty-drawBase: 0;
+}
+
+QTabBar::tab {
+  background-color: transparent;
+  color: rgba(208, 210, 207, 0.58);
+  border: none;
+  border-radius: 8px;
+  padding: 6px 14px;
+  margin: 4px 2px;
+}
+
+QTabBar::tab:hover {
+  background-color: rgba(208, 210, 207, 0.07);
+  color: #e6e8e6;
+}
+
+QTabBar::tab:selected {
+  background-color: rgba(208, 210, 207, 0.12);
+  color: #f4f6f4;
+}
+
+/* Search / path inputs */
+QLineEdit {
+  background-color: #1c1d21;
+  color: #e6e8e6;
+  border: 1px solid rgba(208, 210, 207, 0.10);
+  border-radius: 9px;
+  padding: 5px 10px;
+  selection-background-color: #383c37;
+  selection-color: #f4f6f4;
+}
+
+QLineEdit:focus {
+  border-color: rgba(181, 187, 178, 0.40);
+}
+
+/* Context menus */
+QMenu {
+  background-color: #16171b;
+  color: #e6e8e6;
+  border: 1px solid rgba(208, 210, 207, 0.14);
+  border-radius: 12px;
+  padding: 6px;
+}
+
+QMenu::item {
+  padding: 6px 24px 6px 12px;
+  border-radius: 7px;
+}
+
+QMenu::item:selected {
+  background-color: rgba(143, 150, 139, 0.22);
+  color: #f4f6f4;
+}
+
+QMenu::separator {
+  height: 1px;
+  background-color: rgba(208, 210, 207, 0.08);
+  margin: 5px 8px;
+}
+
+/* Slim status bar */
+QStatusBar {
+  background-color: #141518;
+  color: rgba(208, 210, 207, 0.55);
+  border-top: 1px solid rgba(208, 210, 207, 0.07);
+}

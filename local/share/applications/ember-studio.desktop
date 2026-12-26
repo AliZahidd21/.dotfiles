@@ -1,0 +1,8 @@
+[Desktop Entry]
+Name=Ember Studio
+Comment=Real-time controls for Ember audio-reactive live wallpaper
+Exec=/home/alii/ember-wallpaper/ember-studio.py
+Icon=preferences-desktop-wallpaper
+Terminal=false
+Type=Application
+Categories=AudioVideo;Settings;

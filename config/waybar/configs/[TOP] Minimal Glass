@@ -1,0 +1,231 @@
+// /* ---- Minimal Dark Glass Waybar Layout ---- */
+// Harmonized with custom SwayNC, GTK4 popups, Hyprlock, and Mahoraga monochrome aesthetic
+
+{
+  "include": [
+    "$HOME/.config/waybar/Modules",
+    "$HOME/.config/waybar/ModulesWorkspaces",
+    "$HOME/.config/waybar/ModulesCustom",
+    "$HOME/.config/waybar/ModulesGroups",
+    "$HOME/.config/waybar/UserModules"
+  ],
+
+  "layer": "top",
+  "position": "top",
+  "exclusive": true,
+  "passthrough": false,
+  "fixed-center": true,
+  "ipc": true,
+  "height": 40,
+  "margin-top": 0,
+  "margin-left": 0,
+  "margin-right": 0,
+  "margin-bottom": 0,
+
+  "modules-left": [
+    "clock#glass",
+    "idle_inhibitor",
+    "mpris#glass"
+  ],
+
+  "modules-center": [
+    "hyprland/workspaces#glass"
+  ],
+
+  "modules-right": [
+    "tray",
+    "cpu#glass",
+    "memory#glass",
+    "network#popup",
+    "bluetooth#popup",
+    "pulseaudio#glass",
+    "pulseaudio#microphone",
+    "battery#glass",
+    "custom/swaync#glass"
+  ],
+
+  "clock#glass": {
+    "format": "{:%I:%M %p  ·  %a %d %b}",
+    "format-alt": "{:%H:%M:%S  ·  %Y-%m-%d}",
+    "tooltip-format": "<span color='#e4e6e4' size='larger' weight='bold'>{:%B %Y}</span>\n\n<tt><small>{calendar}</small></tt>",
+    "calendar": {
+      "mode": "month",
+      "mode-mon-col": 3,
+      "weeks-pos": "right",
+      "on-scroll": 1,
+      "format": {
+        "months": "<span color='#e4e6e4'><b>{}</b></span>",
+        "days": "<span color='#b4b6b2'>{}</span>",
+        "weeks": "<span color='#797f76'>W{}</span>",
+        "weekdays": "<span color='#9aa197'><b>{}</b></span>",
+        "today": "<span color='#09090b' background='#d0d2cf'><b> {} </b></span>"
+      }
+    },
+    "actions": {
+      "on-click-right": "mode",
+      "on-scroll-up": "shift_up",
+      "on-scroll-down": "shift_down"
+    }
+  },
+
+  "idle_inhibitor": {
+    "format": "{icon}",
+    "format-icons": {
+      "activated": "󰅶",
+      "deactivated": "󰛊"
+    },
+    "tooltip-format-activated": "Caffeine ON (idle inhibited)",
+    "tooltip-format-deactivated": "Caffeine OFF"
+  },
+
+  "mpris#glass": {
+    "format": "{player_icon}  {title}",
+    "format-paused": "󰏤  <i>{title}</i>",
+    "format-stopped": "",
+    "max-length": 28,
+    "ellipsis": "…",
+    "player-icons": {
+      "default": "󰎈",
+      "spotify": "󰓇",
+      "chromium": "󰊯",
+      "chrome": "󰊯",
+      "firefox": "󰈹",
+      "mpv": "󰐹"
+    },
+    "status-icons": {
+      "paused": "󰏤"
+    },
+    "on-click": "playerctl play-pause",
+    "on-click-right": "playerctl next",
+    "on-click-middle": "playerctl previous",
+    "tooltip-format": "{player} ({status})\n{artist} — {title}\n\nLeft: Play/Pause · Right: Next · Mid: Prev"
+  },
+
+  "hyprland/workspaces#glass": {
+    "active-only": false,
+    "all-outputs": true,
+    "sort-by-number": true,
+    "show-special": false,
+    "on-click": "activate",
+    "on-scroll-up": "hyprctl dispatch workspace e+1",
+    "on-scroll-down": "hyprctl dispatch workspace e-1",
+    "format": "{id}"
+  },
+
+  "tray": {
+    "icon-size": 15,
+    "spacing": 8
+  },
+
+  "cpu#glass": {
+    "interval": 2,
+    "format": "󰍛 {usage}%",
+    "tooltip": true,
+    "on-click-right": "kitty --title btop sh -c 'btop'"
+  },
+
+  "memory#glass": {
+    "interval": 5,
+    "format": "󰾆 {used:0.1f}G",
+    "tooltip": true,
+    "tooltip-format": "RAM: {used:0.1f}G / {total:0.1f}G ({percentage}%)",
+    "on-click-right": "kitty --title btop sh -c 'btop'"
+  },
+
+  "network#popup": {
+    "format-wifi": "{icon}",
+    "format-ethernet": "󰌘",
+    "format-disconnected": "󰤮",
+    "format-icons": ["󰤯", "󰤟", "󰤢", "󰤥", "󰤨"],
+    "tooltip-format-wifi": "{essid} ({signalStrength}%)\nClick to manage Wi-Fi",
+    "tooltip-format-ethernet": "{ifname} ({ipaddr})",
+    "tooltip-format-disconnected": "Disconnected\nClick to manage Wi-Fi",
+    "on-click": "$HOME/.config/hypr/popups/launch.sh wifi",
+    "on-click-right": "$HOME/.config/hypr/popups/launch.sh wifi"
+  },
+
+  "bluetooth#popup": {
+    "format": "󰂯",
+    "format-on": "󰂯",
+    "format-off": "󰂲",
+    "format-disabled": "󰂲",
+    "format-connected": "󰂱",
+    "tooltip-format": "Bluetooth: {status}\nClick to manage Bluetooth",
+    "tooltip-format-connected": "Connected:\n{device_enumerate}",
+    "tooltip-format-enumerate-connected": "• {device_alias}",
+    "tooltip-format-enumerate-connected-battery": "• {device_alias} ({device_battery_percentage}%)",
+    "on-click": "$HOME/.config/hypr/popups/launch.sh bluetooth",
+    "on-click-right": "$HOME/.config/hypr/popups/launch.sh bluetooth"
+  },
+
+  "pulseaudio#glass": {
+    "format": "{icon} {volume}%",
+    "format-bluetooth": "{icon} 󰂰 {volume}%",
+    "format-muted": "󰖁",
+    "format-icons": {
+      "headphone": "󰋋",
+      "hands-free": "󰋎",
+      "headset": "󰋎",
+      "default": ["󰕿", "󰖀", "󰕾"]
+    },
+    "scroll-step": 5.0,
+    "on-click": "$HOME/.config/hypr/popups/launch.sh audio",
+    "on-click-right": "$HOME/.config/hypr/scripts/Volume.sh --toggle",
+    "on-scroll-up": "$HOME/.config/hypr/scripts/Volume.sh --inc",
+    "on-scroll-down": "$HOME/.config/hypr/scripts/Volume.sh --dec",
+    "tooltip-format": "{desc} · {volume}%"
+  },
+
+  "pulseaudio#microphone": {
+    "format": "{format_source}",
+    "format-source": "󰍬",
+    "format-source-muted": "󰍭",
+    "on-click": "$HOME/.config/hypr/scripts/Volume.sh --toggle-mic",
+    "on-click-right": "$HOME/.config/hypr/popups/launch.sh audio",
+    "on-scroll-up": "$HOME/.config/hypr/scripts/Volume.sh --mic-inc",
+    "on-scroll-down": "$HOME/.config/hypr/scripts/Volume.sh --mic-dec",
+    "tooltip-format": "{source_desc} · {source_volume}%"
+  },
+
+  "battery#glass": {
+    "interval": 15,
+    "full-at": 100,
+    "states": {
+      "good": 95,
+      "warning": 30,
+      "critical": 15
+    },
+    "format": "{icon} {capacity}%",
+    "format-charging": "󰂄 {capacity}%",
+    "format-plugged": "󰚥 {capacity}%",
+    "format-full": "󰁹 Full",
+    "format-alt": "{icon} {time}",
+    "format-icons": ["󰂎", "󰁺", "󰁻", "󰁼", "󰁽", "󰁾", "󰁿", "󰂀", "󰂁", "󰂂", "󰁹"],
+    "format-time": "{H}h {M}m",
+    "tooltip": true,
+    "tooltip-format": "{timeTo} · {power:.1f}W",
+    "on-click-right": "$HOME/.config/hypr/scripts/Wlogout.sh"
+  },
+
+  "custom/swaync#glass": {
+    "tooltip": true,
+    "tooltip-format": "Left: Control Center · Right: Do Not Disturb",
+    "format": "{icon}",
+    "format-icons": {
+      "notification": "󱅫",
+      "none": "󰂚",
+      "dnd-notification": "󰂛",
+      "dnd-none": "󰂛",
+      "inhibited-notification": "󱅫",
+      "inhibited-none": "󰂚",
+      "dnd-inhibited-notification": "󰂛",
+      "dnd-inhibited-none": "󰂛"
+    },
+    "return-type": "json",
+    "exec-if": "which swaync-client",
+    "exec": "swaync-client -swb",
+    "on-click": "sleep 0.1 && swaync-client -t -sw",
+    "on-click-right": "swaync-client -d -sw",
+    "escape": true
+  }
+}

@@ -1,0 +1,9 @@
+/* ---- Global Rofi Fonts ---- */
+
+configuration {
+  font: "Lato 11.5";
+}
+
+element-text {
+  font: "Lato 11";
+}

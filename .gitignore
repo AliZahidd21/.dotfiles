@@ -1,0 +1,40 @@
+# OS & editor junk
+.DS_Store
+Thumbs.db
+*~
+*.swp
+*.swo
+*.bak
+*.log
+
+# Python caches
+__pycache__/
+*.py[cod]
+
+# Build artifacts & compiled binaries
+ember-wallpaper/build/
+ember-wallpaper/ember-wallpaper
+
+# Runtime caches & temporary files
+config/chrome-rice/theme/Cached Theme.pak
+config/rofi/.current_wallpaper
+config/hypr/wallpaper_effects/.wallpaper_current
+config/hypr/wallpaper_effects/.wallpaper_modified
+config/hypr/.initial_startup_done
+config/spicetify/CustomApps/marketplace-dist.zip
+config/spicetify/CustomApps/marketplace-tmp/
+config/btop/btop.log
+config/gtk-3.0/bookmarks
+
+# Oversized video wallpapers (> 30 MB)
+wallpapers/Cooltropolis_4k.mp4
+wallpapers/itadori-yuji.mp4
+
+# Never commit secrets or credentials
+.env
+*.pem
+*.key
+*.priv
+.git-credentials
+.gitconfig-work
+.netrc

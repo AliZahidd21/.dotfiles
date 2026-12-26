@@ -1,0 +1,308 @@
+/* ---- Wallust Connected Minimal Glass Waybar Style ---- */
+/* Uses original Wallust @color12 / @color4 palette, flush screen-edge islands, numbered workspaces */
+
+@import '../../.config/waybar/wallust/colors-waybar.css';
+
+@define-color bar-bg alpha(mix(@color12, @color1, 0.48), 0.92);
+@define-color ws-active alpha(@foreground, 0.18);
+@define-color ws-hover alpha(@foreground, 0.10);
+@define-color surface-hover alpha(@foreground, 0.10);
+@define-color tooltip-bg alpha(mix(@background, #0b0b0e, 0.65), 0.96);
+
+@define-color border-edge alpha(@foreground, 0.18);
+@define-color ink-primary mix(@foreground, #ffffff, 0.25);
+@define-color ink-secondary @foreground;
+@define-color ink-muted alpha(@foreground, 0.50);
+
+@define-color ok #4ade80;
+@define-color warn #fbbf24;
+@define-color danger #f87171;
+
+* {
+  font-family: "Lato", "Red Hat Text", "JetBrainsMono Nerd Font Propo", sans-serif;
+  font-size: 15.5px;
+  font-weight: 700;
+  min-height: 0;
+  border: none;
+  border-radius: 0;
+  box-shadow: none;
+  text-shadow: none;
+}
+
+window#waybar {
+  background: transparent;
+  color: @ink-primary;
+}
+
+/* ==========================================================================
+   EDGE-CONNECTED ISLANDS (NO ROUNDED CORNERS TOUCHING SCREEN WALLS)
+   ========================================================================== */
+
+.modules-left {
+  background-color: @bar-bg;
+  border-right: 1px solid @border-edge;
+  border-bottom: 1px solid @border-edge;
+  border-radius: 0px 0px 14px 0px;
+  padding: 2px 10px 2px 8px;
+}
+
+.modules-center {
+  background-color: @bar-bg;
+  border-left: 1px solid @border-edge;
+  border-right: 1px solid @border-edge;
+  border-bottom: 1px solid @border-edge;
+  border-radius: 0px 0px 14px 14px;
+  padding: 2px 8px;
+}
+
+.modules-right {
+  background-color: @bar-bg;
+  border-left: 1px solid @border-edge;
+  border-bottom: 1px solid @border-edge;
+  border-radius: 0px 0px 0px 14px;
+  padding: 2px 8px 2px 10px;
+}
+
+/* ==========================================================================
+   TOOLTIPS
+   ========================================================================== */
+
+tooltip {
+  background-color: @tooltip-bg;
+  border: 1px solid @border-edge;
+  border-radius: 12px;
+  padding: 6px 10px;
+}
+
+tooltip label {
+  color: @ink-primary;
+  font-weight: 500;
+}
+
+/* ==========================================================================
+   WORKSPACES (NUMBERED PILLS)
+   ========================================================================== */
+
+#workspaces {
+  padding: 0 2px;
+  margin: 0;
+}
+
+#workspaces button {
+  min-width: 26px;
+  padding: 2px 9px;
+  margin: 3px 2px;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  background-color: transparent;
+  background-image: none;
+  color: @ink-secondary;
+  font-family: "Lato", "JetBrainsMono Nerd Font Propo", sans-serif;
+  font-size: 15px;
+  font-weight: 700;
+  transition: all 160ms ease;
+}
+
+#workspaces button.empty {
+  color: @ink-muted;
+}
+
+#workspaces button:hover {
+  background-color: @ws-hover;
+  background-image: none;
+  border-color: alpha(@foreground, 0.14);
+  color: @ink-primary;
+}
+
+#workspaces button.active {
+  min-width: 34px;
+  background-color: @ws-active;
+  background-image: none;
+  border-color: alpha(@foreground, 0.26);
+  color: @ink-primary;
+  border-radius: 8px;
+}
+
+#workspaces button.active:hover {
+  background-color: alpha(@foreground, 0.24);
+  border-color: alpha(@foreground, 0.34);
+}
+
+#workspaces button.urgent {
+  background-color: alpha(@danger, 0.80);
+  color: #ffffff;
+}
+
+/* ==========================================================================
+   MODULES
+   ========================================================================== */
+
+#clock,
+#idle_inhibitor,
+#mpris,
+#cpu,
+#memory,
+#network,
+#bluetooth,
+#pulseaudio,
+#battery,
+#custom-swaync {
+  color: @ink-primary;
+  padding: 3px 8px;
+  margin: 2px 1px;
+  border-radius: 8px;
+  background: transparent;
+  transition: background-color 150ms ease, color 150ms ease;
+}
+
+#clock:hover,
+#idle_inhibitor:hover,
+#mpris:hover,
+#cpu:hover,
+#memory:hover,
+#network:hover,
+#bluetooth:hover,
+#pulseaudio:hover,
+#battery:hover,
+#custom-swaync:hover {
+  background-color: @surface-hover;
+}
+
+#clock {
+  font-weight: 700;
+  letter-spacing: 0.2px;
+  padding: 3px 9px;
+}
+
+#idle_inhibitor {
+  font-family: "JetBrainsMono Nerd Font Propo", monospace;
+  font-size: 16.5px;
+  color: @ink-secondary;
+  padding: 3px 7px;
+}
+
+#idle_inhibitor.activated {
+  color: @warn;
+  background-color: alpha(@warn, 0.18);
+}
+
+#mpris {
+  color: @ink-secondary;
+  font-weight: 600;
+  padding: 3px 9px;
+  margin-left: 2px;
+  background-color: alpha(@color4, 0.45);
+}
+
+#mpris.stopped,
+#mpris.empty {
+  background-color: transparent;
+  padding: 0;
+  margin: 0;
+}
+
+#mpris.paused {
+  color: @ink-muted;
+}
+
+#tray {
+  padding: 2px 5px;
+  margin: 2px 2px;
+}
+
+#tray > .passive {
+  -gtk-icon-effect: dim;
+}
+
+#tray > .needs-attention {
+  -gtk-icon-effect: highlight;
+}
+
+#cpu,
+#memory {
+  color: @ink-primary;
+  font-family: "JetBrainsMono Nerd Font Propo", "Lato", sans-serif;
+  font-size: 14.5px;
+  font-weight: 600;
+  padding: 3px 7px;
+}
+
+#network,
+#bluetooth {
+  font-family: "JetBrainsMono Nerd Font Propo", monospace;
+  font-size: 17px;
+  padding: 3px 7px;
+  color: @ink-primary;
+}
+
+#network.disconnected,
+#bluetooth.off,
+#bluetooth.disabled {
+  color: @ink-muted;
+}
+
+#pulseaudio {
+  font-family: "JetBrainsMono Nerd Font Propo", "Lato", sans-serif;
+  font-size: 15px;
+  padding: 3px 8px;
+}
+
+#pulseaudio.muted,
+#pulseaudio.microphone.source-muted {
+  color: @ink-muted;
+}
+
+#pulseaudio.microphone {
+  font-family: "JetBrainsMono Nerd Font Propo", monospace;
+  font-size: 16px;
+  padding: 3px 6px;
+  color: @ink-secondary;
+}
+
+#battery {
+  font-family: "JetBrainsMono Nerd Font Propo", "Lato", sans-serif;
+  font-size: 15px;
+  padding: 3px 8px;
+}
+
+#battery.charging,
+#battery.plugged {
+  color: @ok;
+}
+
+#battery.warning:not(.charging) {
+  color: @warn;
+}
+
+@keyframes pulse-critical {
+  to {
+    background-color: alpha(@danger, 0.30);
+    color: @danger;
+  }
+}
+
+#battery.critical:not(.charging) {
+  color: @danger;
+  background-color: alpha(@danger, 0.16);
+  animation: pulse-critical 1.4s ease-in-out infinite alternate;
+}
+
+#custom-swaync {
+  font-family: "JetBrainsMono Nerd Font Propo", monospace;
+  font-size: 17px;
+  padding: 3px 8px;
+  color: @ink-primary;
+}
+
+#custom-swaync.notification,
+#custom-swaync.inhibited-notification {
+  color: @ink-primary;
+  background-color: @ws-active;
+}
+
+#custom-swaync.dnd-none,
+#custom-swaync.dnd-notification,
+#custom-swaync.dnd-inhibited-none,
+#custom-swaync.dnd-inhibited-notification {
+  color: @ink-muted;
+}

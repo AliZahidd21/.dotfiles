@@ -1,0 +1,88 @@
+{
+  "v": 1,
+  "id": "swarm.ember",
+  "name": "Ember",
+  "scene": "particle-swarm",
+  "params": {
+    "colorA": "#f66151",
+    "colorB": "#ffbe6f",
+    "colorC": "#f9f06b",
+    "shellRadius": 7.47,
+    "shellSpread": 4.53,
+    "spring": 3.67,
+    "damping": 3.48,
+    "swirl": 8.0,
+    "turbulence": 5.1,
+    "noiseScale": 0.3,
+    "flowSpeed": 0.75,
+    "impulse": 20.0,
+    "particleSize": 0.087,
+    "glow": 0.04,
+    "colorShift": 0.5,
+    "bloomStrength": 2.5,
+    "bloomThreshold": 0.5,
+    "camDistance": 17.05,
+    "camHeight": 0.64,
+    "orbitSpeed": 0.06,
+    "centerY": 0.0,
+    "verticalBias": 0.5
+  },
+  "bindings": [
+    {
+      "from": "drive.low",
+      "to": "shellRadius",
+      "gain": 2.0,
+      "release": 0.12
+    },
+    {
+      "from": "mood.energy",
+      "to": "swirl",
+      "gain": 2.8
+    },
+    {
+      "from": "drive.mid",
+      "to": "turbulence",
+      "gain": 3.2
+    },
+    {
+      "from": "mood.noisiness",
+      "to": "turbulence",
+      "gain": 2.6
+    },
+    {
+      "from": "drive.pulse",
+      "to": "impulse",
+      "gain": 22.0
+    },
+    {
+      "from": "drive.high",
+      "to": "glow",
+      "gain": 0.5
+    },
+    {
+      "from": "drive.pulse",
+      "to": "glow",
+      "gain": 0.35
+    },
+    {
+      "from": "mood.brightness",
+      "to": "colorShift",
+      "gain": 0.7
+    },
+    {
+      "from": "drive.pulse",
+      "to": "colorShift",
+      "gain": 0.25
+    },
+    {
+      "from": "drive.low",
+      "to": "camDistance",
+      "gain": -2.8
+    },
+    {
+      "from": "mood.energy",
+      "to": "orbitSpeed",
+      "gain": 0.16
+    }
+  ]
+}

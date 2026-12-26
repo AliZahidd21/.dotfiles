@@ -1,0 +1,8 @@
+com.discordapp.Discord	Discord
+com.obsproject.Studio	OBS Studio
+com.valvesoftware.Steam	Steam
+dev.vencord.Vesktop	Vesktop
+io.missioncenter.MissionCenter	Mission Center
+md.obsidian.Obsidian	Obsidian
+net.davidotek.pupgui2	ProtonUp-Qt
+org.remmina.Remmina	Remmina

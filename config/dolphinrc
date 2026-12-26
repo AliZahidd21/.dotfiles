@@ -1,0 +1,31 @@
+[DetailsMode]
+PreviewSize=22
+SidePadding=0
+
+[General]
+RememberOpenedTabs=true
+ShowFullPath=false
+ShowFullPathInTitlebar=false
+ShowSelectionToggle=false
+ShowStatusBar=Small
+Version=202
+ViewPropsTimestamp=2026,12,26,2,15,42.852
+
+[IconsMode]
+IconSize=80
+MaximumLines=2
+PreviewSize=80
+TextWidthIndex=2
+
+[KFileDialog Settings]
+Places Icons Auto-resize=false
+Places Icons Static Size=22
+
+[MainWindow]
+MenuBar=Disabled
+
+[PreviewSettings]
+Plugins=appimagethumbnail,audiothumbnail,comicbookthumbnail,djvuthumbnail,ebookthumbnail,exrthumbnail,directorythumbnail,fontthumbnail,imagethumbnail,jpegthumbnail,kraorathumbnail,windowsexethumbnail,windowsimagethumbnail,mobithumbnail,opendocumentthumbnail,gsthumbnail,rawthumbnail,svgthumbnail,ffmpegthumbs
+
+[UiSettings]
+ColorScheme=MinimalDark

@@ -1,0 +1,5 @@
+/* ---- Global Configuration Fonts ---- */
+@import "~/.config/rofi/0-shared-fonts.rasi"
+
+/* ---- Active Theme ---- */
+@theme "~/.config/rofi/themes/MinimalGlass.rasi"

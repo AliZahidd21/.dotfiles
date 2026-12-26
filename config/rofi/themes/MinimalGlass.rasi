@@ -1,0 +1,188 @@
+/* ---- Minimal Dark Glass Rofi Theme (Spotlight / Raycast Style) ---- */
+/* Harmonized with SwayNC, GTK4 popups, Waybar, and Wallust colors */
+
+configuration {
+  modi:                       "drun,run,filebrowser,window";
+  show-icons:                 true;
+  display-drun:               "Apps";
+  display-run:                "Run";
+  display-filebrowser:        "Files";
+  display-window:             "Windows";
+  drun-display-format:        "{name}";
+  window-format:              "{w} · {c} · {t}";
+  hover-select:               true;
+  me-select-entry:            "MouseSecondary";
+  me-accept-entry:            "MousePrimary";
+}
+
+@theme "~/.config/rofi/wallust/colors-rofi.rasi"
+
+* {
+  glass-bg:                   rgba(13, 14, 15, 0.90);
+  glass-surface:              rgba(26, 27, 30, 0.78);
+  glass-hover:                rgba(208, 210, 207, 0.11);
+  glass-active:               rgba(155, 162, 152, 0.22);
+  glass-border:               rgba(208, 210, 207, 0.15);
+  glass-border-subtle:        rgba(208, 210, 207, 0.08);
+  ink-primary:                #eceeec;
+  ink-secondary:              rgba(208, 210, 207, 0.76);
+  ink-muted:                  rgba(208, 210, 207, 0.45);
+  danger:                     #f87171;
+
+  background-color:           transparent;
+  text-color:                 @ink-primary;
+}
+
+window {
+  enabled:                    true;
+  fullscreen:                 false;
+  transparency:               "real";
+  cursor:                     "default";
+  location:                   center;
+  anchor:                     center;
+  width:                      620px;
+  border:                     1px solid;
+  border-color:               @glass-border;
+  border-radius:              16px;
+  background-color:           @glass-bg;
+  padding:                    14px;
+}
+
+mainbox {
+  enabled:                    true;
+  orientation:                vertical;
+  spacing:                    10px;
+  children:                   [ "inputbar", "message", "listview" ];
+}
+
+inputbar {
+  enabled:                    true;
+  orientation:                horizontal;
+  spacing:                    10px;
+  padding:                    10px 14px;
+  border-radius:              12px;
+  border:                     1px solid;
+  border-color:               @glass-border-subtle;
+  background-color:           @glass-surface;
+  children:                   [ "prompt", "entry", "mode-switcher" ];
+}
+
+prompt {
+  enabled:                    true;
+  text-color:                 @ink-muted;
+  font:                       "JetBrainsMono Nerd Font Propo 13";
+  str:                        "";
+  vertical-align:             0.5;
+}
+
+entry {
+  enabled:                    true;
+  expand:                     true;
+  text-color:                 @ink-primary;
+  cursor:                     text;
+  placeholder:                "Search apps, files, commands…";
+  placeholder-color:          @ink-muted;
+  vertical-align:             0.5;
+}
+
+mode-switcher {
+  enabled:                    true;
+  spacing:                    4px;
+  vertical-align:             0.5;
+}
+
+button {
+  padding:                    4px 10px;
+  border-radius:              8px;
+  background-color:           transparent;
+  text-color:                 @ink-muted;
+  font:                       "Lato SemiBold 10";
+  cursor:                     pointer;
+}
+
+button selected {
+  background-color:           @glass-active;
+  text-color:                 @ink-primary;
+}
+
+listview {
+  enabled:                    true;
+  columns:                    1;
+  lines:                      7;
+  cycle:                      true;
+  dynamic:                    true;
+  scrollbar:                  false;
+  layout:                     vertical;
+  fixed-height:               true;
+  spacing:                    4px;
+  padding:                    2px 0;
+  border:                     0px;
+}
+
+element {
+  enabled:                    true;
+  orientation:                horizontal;
+  spacing:                    12px;
+  padding:                    9px 12px;
+  border-radius:              11px;
+  background-color:           transparent;
+  text-color:                 @ink-secondary;
+  cursor:                     pointer;
+}
+
+element normal.normal,
+element alternate.normal {
+  background-color:           transparent;
+  text-color:                 @ink-secondary;
+}
+
+element normal.active,
+element alternate.active {
+  background-color:           @glass-hover;
+  text-color:                 @ink-primary;
+}
+
+element selected.normal,
+element selected.active {
+  background-color:           @glass-active;
+  text-color:                 @ink-primary;
+}
+
+element normal.urgent,
+element selected.urgent,
+element alternate.urgent {
+  background-color:           rgba(248, 113, 113, 0.20);
+  text-color:                 @danger;
+}
+
+element-icon {
+  size:                       24px;
+  cursor:                     inherit;
+  vertical-align:             0.5;
+}
+
+element-text {
+  cursor:                     inherit;
+  text-color:                 inherit;
+  vertical-align:             0.5;
+  horizontal-align:           0.0;
+}
+
+message {
+  padding:                    0;
+  border:                     0px;
+}
+
+textbox {
+  padding:                    8px 12px;
+  border-radius:              10px;
+  background-color:           @glass-surface;
+  text-color:                 @ink-secondary;
+}
+
+error-message {
+  padding:                    12px;
+  border-radius:              12px;
+  background-color:           @glass-surface;
+  text-color:                 @danger;
+}

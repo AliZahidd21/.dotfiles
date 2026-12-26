@@ -1,0 +1,624 @@
+/* Minimal Dark Notification Center — Dynamic Wallust */
+@import '../../.config/waybar/wallust/colors-waybar.css';
+
+/* Derived surface & ink tokens (dynamic wallpaper tint, always crisp & dark) */
+@define-color cc-bg alpha(mix(@background, #09090b, 0.72), 0.94);
+@define-color toast-bg alpha(mix(@background, #0e0e12, 0.68), 0.95);
+@define-color surface alpha(mix(@background, #16161a, 0.56), 0.92);
+@define-color surface-opaque mix(@background, #16161a, 0.56);
+@define-color surface-hover alpha(mix(@background, #232329, 0.45), 0.96);
+@define-color surface-hover-opaque mix(@background, #232329, 0.45);
+@define-color surface-deep alpha(mix(@background, #070709, 0.78), 0.96);
+
+@define-color accent mix(@color14, @foreground, 0.28);
+@define-color accent-soft alpha(mix(@color14, @foreground, 0.28), 0.20);
+@define-color accent-border alpha(mix(@color14, @foreground, 0.28), 0.50);
+
+@define-color border-subtle alpha(@foreground, 0.08);
+@define-color border-strong alpha(@foreground, 0.14);
+
+@define-color ink-primary mix(@foreground, #ffffff, 0.35);
+@define-color ink-secondary alpha(@foreground, 0.76);
+@define-color ink-muted alpha(@foreground, 0.46);
+
+@define-color danger #f87171;
+@define-color danger-soft rgba(248, 113, 113, 0.15);
+
+* {
+  font-family: "Lato", "Cantarell", "JetBrainsMono Nerd Font Propo", sans-serif;
+  font-weight: 400;
+  font-size: 13px;
+  box-shadow: none;
+  text-shadow: none;
+}
+
+/* ==========================================================================
+   WINDOWS & CONTAINERS
+   ========================================================================== */
+
+.blank-window {
+  background: transparent;
+}
+
+.floating-notifications {
+  background: transparent;
+}
+
+.control-center {
+  background: @cc-bg;
+  color: @ink-primary;
+  border: 1px solid @border-strong;
+  border-radius: 16px;
+  padding: 12px;
+}
+
+.control-center .control-center-list {
+  background: transparent;
+}
+
+.control-center .control-center-list-placeholder {
+  color: @ink-muted;
+  font-size: 13px;
+  font-weight: 500;
+  opacity: 0.75;
+  margin-top: 24px;
+}
+
+/* ==========================================================================
+   QUICK TOGGLES (BUTTONS GRID)
+   ========================================================================== */
+
+.widget-buttons-grid {
+  background: transparent;
+  padding: 0;
+  margin: 0 0 8px 0;
+}
+
+.widget-buttons-grid > flowbox {
+  padding: 0;
+  margin: 0;
+}
+
+.widget-buttons-grid > flowbox > flowboxchild {
+  padding: 0;
+  margin: 0;
+}
+
+.widget-buttons-grid > flowbox > flowboxchild > button {
+  font-family: "JetBrainsMono Nerd Font Propo", "JetBrainsMono Nerd Font", monospace;
+  font-size: 16px;
+  min-width: 48px;
+  min-height: 42px;
+  margin: 3px;
+  padding: 0;
+  border-radius: 11px;
+  background: @surface;
+  border: 1px solid @border-subtle;
+  color: @ink-secondary;
+  transition: background 150ms ease, border-color 150ms ease, color 150ms ease;
+}
+
+.widget-buttons-grid > flowbox > flowboxchild > button:hover {
+  background: @surface-hover;
+  border-color: @border-strong;
+  color: @ink-primary;
+}
+
+.widget-buttons-grid > flowbox > flowboxchild > button.toggle:checked {
+  background: @accent-soft;
+  border: 1px solid @accent-border;
+  color: @ink-primary;
+}
+
+.widget-buttons-grid > flowbox > flowboxchild > button.toggle:checked:hover {
+  background: alpha(@accent, 0.28);
+  border-color: alpha(@accent, 0.65);
+}
+
+/* ==========================================================================
+   VOLUME & BACKLIGHT SLIDERS
+   ========================================================================== */
+
+.widget-volume,
+.widget-backlight {
+  background: @surface;
+  border: 1px solid @border-subtle;
+  border-radius: 12px;
+  padding: 7px 12px;
+  margin: 0 3px 6px 3px;
+  color: @ink-primary;
+}
+
+.widget-volume > box > label,
+.widget-backlight > label {
+  font-family: "JetBrainsMono Nerd Font Propo", "JetBrainsMono Nerd Font", monospace;
+  font-size: 15px;
+  color: @ink-secondary;
+  margin-right: 10px;
+  min-width: 18px;
+}
+
+.widget-volume > box > button {
+  font-family: "JetBrainsMono Nerd Font Propo", "JetBrainsMono Nerd Font", monospace;
+  font-size: 13px;
+  color: @ink-muted;
+  background: transparent;
+  border: none;
+  border-radius: 8px;
+  padding: 2px 6px;
+  margin-left: 6px;
+  transition: background 150ms ease, color 150ms ease;
+}
+
+.widget-volume > box > button:hover {
+  background: @surface-hover;
+  color: @ink-primary;
+}
+
+.widget-volume scale,
+.widget-backlight scale {
+  padding: 6px 0;
+}
+
+.widget-volume scale trough,
+.widget-backlight scale trough {
+  min-height: 5px;
+  border-radius: 999px;
+  background: alpha(@foreground, 0.10);
+  border: none;
+}
+
+.widget-volume scale highlight,
+.widget-backlight scale highlight {
+  min-height: 5px;
+  border-radius: 999px;
+  background: @accent;
+}
+
+.widget-volume scale slider,
+.widget-backlight scale slider {
+  min-width: 13px;
+  min-height: 13px;
+  margin: -4px 0;
+  border-radius: 999px;
+  background: @ink-primary;
+  border: none;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.45);
+}
+
+.per-app-volume {
+  background: @surface-deep;
+  border: 1px solid @border-subtle;
+  border-radius: 10px;
+  padding: 8px 10px;
+  margin: 8px 0 2px 0;
+  color: @ink-secondary;
+  font-size: 12px;
+}
+
+/* ==========================================================================
+   MEDIA PLAYER (MPRIS — AUTO-HIDES WHEN IDLE)
+   ========================================================================== */
+
+.widget-mpris {
+  background: transparent;
+  padding: 0;
+  margin: 0;
+}
+
+.widget-mpris .widget-mpris-player {
+  background-color: rgba(10, 10, 14, 0.68);
+  border: 1px solid @border-subtle;
+  border-radius: 13px;
+  padding: 11px 12px;
+  margin: 2px 3px 2px 3px;
+}
+
+.widget-mpris .widget-mpris-player .widget-mpris-album-art {
+  border-radius: 9px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
+  margin-right: 4px;
+}
+
+.widget-mpris .widget-mpris-player .widget-mpris-title {
+  font-size: 13.5px;
+  font-weight: 700;
+  color: @ink-primary;
+}
+
+.widget-mpris .widget-mpris-player .widget-mpris-subtitle {
+  font-size: 12px;
+  font-weight: 400;
+  color: @ink-secondary;
+  margin-top: 2px;
+}
+
+.widget-mpris .widget-mpris-player > box > button {
+  background: transparent;
+  border: none;
+  border-radius: 8px;
+  color: @ink-primary;
+  padding: 5px 8px;
+  transition: background 150ms ease;
+}
+
+.widget-mpris .widget-mpris-player > box > button:hover {
+  background: rgba(255, 255, 255, 0.12);
+}
+
+.widget-mpris > box > button {
+  background: transparent;
+  border: none;
+  color: @ink-muted;
+  border-radius: 8px;
+  padding: 2px;
+}
+
+.widget-mpris > box > button:hover {
+  background: @surface-hover;
+  color: @ink-primary;
+}
+
+/* ==========================================================================
+   DO NOT DISTURB & INHIBITORS
+   ========================================================================== */
+
+.widget-dnd {
+  background: @surface;
+  border: 1px solid @border-subtle;
+  border-radius: 12px;
+  padding: 7px 12px;
+  margin: 0 3px 10px 3px;
+  color: @ink-primary;
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.widget-dnd > switch {
+  min-width: 38px;
+  min-height: 20px;
+  border-radius: 999px;
+  background: alpha(@foreground, 0.14);
+  border: 1px solid @border-subtle;
+  transition: background 180ms ease;
+}
+
+.widget-dnd > switch:checked {
+  background: @accent;
+  border-color: @accent-border;
+}
+
+.widget-dnd > switch slider {
+  min-width: 14px;
+  min-height: 14px;
+  margin: 2px;
+  border-radius: 999px;
+  background: @ink-primary;
+}
+
+.widget-inhibitors {
+  background: @surface;
+  border: 1px solid @border-subtle;
+  border-radius: 12px;
+  padding: 6px 12px;
+  margin: 0 3px 8px 3px;
+  color: @ink-secondary;
+  font-size: 12.5px;
+  font-weight: 600;
+}
+
+.widget-inhibitors > button {
+  font-size: 11.5px;
+  font-weight: 500;
+  color: @ink-secondary;
+  background: transparent;
+  border: 1px solid @border-subtle;
+  border-radius: 8px;
+  padding: 3px 9px;
+}
+
+.widget-inhibitors > button:hover {
+  background: @surface-hover;
+  color: @ink-primary;
+}
+
+/* ==========================================================================
+   NOTIFICATIONS HEADER
+   ========================================================================== */
+
+.widget-title {
+  background: transparent;
+  padding: 4px 4px 6px 4px;
+  margin: 2px 3px 4px 3px;
+  color: @ink-muted;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.widget-title > button {
+  font-size: 11.5px;
+  font-weight: 500;
+  color: @ink-secondary;
+  background: transparent;
+  border: 1px solid @border-subtle;
+  border-radius: 8px;
+  padding: 3px 10px;
+  transition: background 150ms ease, color 150ms ease, border-color 150ms ease;
+}
+
+.widget-title > button:hover {
+  background: @surface-hover;
+  border-color: @border-strong;
+  color: @ink-primary;
+}
+
+/* ==========================================================================
+   NOTIFICATION CARDS (CONTROL CENTER & FLOATING TOASTS)
+   ========================================================================== */
+
+.notification-row {
+  outline: none;
+  background: transparent;
+  padding: 0;
+  margin: 0;
+}
+
+.notification-row:focus,
+.notification-row:hover {
+  background: transparent;
+}
+
+.notification-row .notification-background {
+  padding: 3px 3px;
+}
+
+.floating-notifications .notification-row .notification-background {
+  padding: 6px 10px 2px 6px;
+}
+
+.notification-row .notification-background .notification {
+  background: @surface;
+  border: 1px solid @border-subtle;
+  border-radius: 13px;
+  padding: 0;
+  transition: background 150ms ease, border-color 150ms ease;
+}
+
+.floating-notifications .notification-row .notification-background .notification {
+  background: @toast-bg;
+  border: 1px solid @border-strong;
+}
+
+.notification-row .notification-background .notification.low {
+  opacity: 0.92;
+}
+
+.notification-row .notification-background .notification.critical {
+  background: alpha(mix(@surface-opaque, @danger, 0.14), 0.96);
+  border: 1px solid alpha(@danger, 0.65);
+}
+
+.notification-row .notification-background .close-button {
+  background: alpha(@foreground, 0.08);
+  color: @ink-secondary;
+  border: none;
+  border-radius: 999px;
+  padding: 0;
+  margin-top: 8px;
+  margin-right: 8px;
+  min-width: 22px;
+  min-height: 22px;
+  transition: background 150ms ease, color 150ms ease;
+}
+
+.notification-row .notification-background .close-button:hover {
+  background: @danger-soft;
+  color: @danger;
+}
+
+.notification-row .notification-background .notification .notification-default-action,
+.notification-row .notification-background .notification .notification-action {
+  padding: 0;
+  margin: 0;
+  background: transparent;
+  border: none;
+  color: @ink-primary;
+  transition: background 150ms ease;
+}
+
+.notification-row .notification-background .notification .notification-default-action {
+  border-radius: 13px;
+}
+
+.notification-row .notification-background .notification .notification-default-action:not(:only-child) {
+  border-bottom-left-radius: 0;
+  border-bottom-right-radius: 0;
+}
+
+.notification-row .notification-background .notification .notification-default-action:hover,
+.notification-row .notification-background .notification .notification-action:hover {
+  -gtk-icon-effect: none;
+  background: @surface-hover;
+}
+
+.notification-row .notification-background .notification .notification-default-action .notification-content {
+  background: transparent;
+  border-radius: 13px;
+  padding: 10px 12px;
+}
+
+.notification-row .notification-background .notification .notification-default-action .notification-content .image {
+  -gtk-icon-effect: none;
+  border-radius: 9px;
+  margin: 2px 10px 2px 0;
+}
+
+.notification-row .notification-background .notification .notification-default-action .notification-content .app-icon {
+  -gtk-icon-effect: none;
+  -gtk-icon-shadow: 0 1px 4px rgba(0, 0, 0, 0.5);
+  margin: 4px;
+}
+
+.notification-row .notification-background .notification .notification-default-action .notification-content .text-box .summary {
+  font-size: 13.5px;
+  font-weight: 700;
+  color: @ink-primary;
+  background: transparent;
+}
+
+.notification-row .notification-background .notification .notification-default-action .notification-content .text-box .time {
+  font-size: 11px;
+  font-weight: 500;
+  color: @ink-muted;
+  background: transparent;
+  margin-right: 26px;
+}
+
+.notification-row .notification-background .notification .notification-default-action .notification-content .text-box .body {
+  font-size: 12.5px;
+  font-weight: 400;
+  color: @ink-secondary;
+  background: transparent;
+  margin-top: 2px;
+}
+
+.notification-row .notification-background .notification .notification-default-action .notification-content .body-image {
+  margin-top: 8px;
+  border-radius: 9px;
+  background: transparent;
+  -gtk-icon-effect: none;
+}
+
+/* Progress bar inside notifications (Volume / Brightness OSDs) */
+.notification-row .notification-background .notification .notification-default-action .notification-content progressbar {
+  margin-top: 7px;
+}
+
+.notification-row .notification-background .notification .notification-default-action .notification-content progressbar trough {
+  min-height: 5px;
+  border-radius: 999px;
+  background: alpha(@foreground, 0.12);
+  border: none;
+}
+
+.notification-row .notification-background .notification .notification-default-action .notification-content progressbar progress {
+  min-height: 5px;
+  border-radius: 999px;
+  background: @accent;
+}
+
+/* Inline replies */
+.notification-row .notification-background .notification .notification-default-action .notification-content .inline-reply {
+  margin-top: 8px;
+}
+
+.notification-row .notification-background .notification .notification-default-action .notification-content .inline-reply .inline-reply-entry {
+  background: @surface-deep;
+  color: @ink-primary;
+  caret-color: @ink-primary;
+  border: 1px solid @border-subtle;
+  border-radius: 9px;
+  padding: 5px 9px;
+  font-size: 12.5px;
+}
+
+.notification-row .notification-background .notification .notification-default-action .notification-content .inline-reply .inline-reply-entry:focus {
+  border-color: @accent-border;
+}
+
+.notification-row .notification-background .notification .notification-default-action .notification-content .inline-reply .inline-reply-button {
+  margin-left: 6px;
+  padding: 4px 12px;
+  background: @accent-soft;
+  border: 1px solid @accent-border;
+  border-radius: 9px;
+  color: @ink-primary;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.notification-row .notification-background .notification .notification-default-action .notification-content .inline-reply .inline-reply-button:disabled {
+  background: transparent;
+  color: @ink-muted;
+  border-color: @border-subtle;
+}
+
+.notification-row .notification-background .notification .notification-default-action .notification-content .inline-reply .inline-reply-button:hover {
+  background: alpha(@accent, 0.30);
+}
+
+/* Alternative action buttons (e.g., Copy OTP, Open, Dismiss) */
+.notification-row .notification-background .notification .notification-action {
+  border-top: 1px solid @border-subtle;
+  border-right: 1px solid @border-subtle;
+  border-radius: 0;
+  padding: 7px 10px;
+  font-size: 12px;
+  font-weight: 600;
+  color: @ink-secondary;
+}
+
+.notification-row .notification-background .notification .notification-action:hover {
+  color: @ink-primary;
+}
+
+.notification-row .notification-background .notification .notification-action:first-child {
+  border-bottom-left-radius: 13px;
+}
+
+.notification-row .notification-background .notification .notification-action:last-child {
+  border-bottom-right-radius: 13px;
+  border-right: none;
+}
+
+/* ==========================================================================
+   NOTIFICATION GROUPS
+   ========================================================================== */
+
+.notification-group {
+  margin-bottom: 4px;
+}
+
+.notification-group .notification-group-headers,
+.notification-group .notification-group-buttons {
+  margin: 4px 8px 2px 8px;
+  color: @ink-secondary;
+}
+
+.notification-group .notification-group-headers .notification-group-header {
+  font-size: 12px;
+  font-weight: 600;
+  color: @ink-secondary;
+}
+
+.notification-group .notification-group-headers .notification-group-icon {
+  color: @ink-secondary;
+  margin-right: 6px;
+}
+
+.notification-group .notification-group-buttons > button {
+  background: transparent;
+  border: 1px solid @border-subtle;
+  border-radius: 8px;
+  color: @ink-secondary;
+  padding: 2px 6px;
+  margin-left: 4px;
+}
+
+.notification-group .notification-group-buttons > button:hover {
+  background: @surface-hover;
+  color: @ink-primary;
+}
+
+.notification-group.collapsed .notification-row .notification {
+  background-color: @surface-opaque;
+}
+
+.notification-group.collapsed .notification-row:not(:last-child) .notification-action,
+.notification-group.collapsed .notification-row:not(:last-child) .notification-default-action {
+  opacity: 0;
+}
+
+.notification-group.collapsed:hover .notification-row:not(:only-child) .notification {
+  background-color: @surface-hover-opaque;
+}

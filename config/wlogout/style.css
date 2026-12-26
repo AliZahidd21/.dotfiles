@@ -1,0 +1,83 @@
+/* ---- Minimal Dark Glass Wlogout Style (Dynamic Wallust + Crisp Vector SVGs) ---- */
+@import '../../.config/waybar/wallust/colors-waybar.css';
+
+@define-color overlay-bg alpha(mix(@background, #060608, 0.82), 0.72);
+@define-color card-bg alpha(mix(@background, #141418, 0.62), 0.88);
+@define-color accent mix(@color14, @foreground, 0.30);
+@define-color accent-soft alpha(mix(@color14, @foreground, 0.30), 0.22);
+@define-color accent-border alpha(mix(@color14, @foreground, 0.30), 0.55);
+@define-color border-subtle alpha(@foreground, 0.12);
+@define-color ink-primary mix(@foreground, #ffffff, 0.38);
+@define-color ink-secondary alpha(@foreground, 0.78);
+@define-color danger #f87171;
+
+* {
+  box-shadow: none;
+  text-shadow: none;
+  font-family: "Lato", "Red Hat Text", sans-serif;
+}
+
+window {
+  background-color: @overlay-bg;
+}
+
+button {
+  color: @ink-secondary;
+  background-color: @card-bg;
+  background-repeat: no-repeat;
+  background-position: center 36%;
+  background-size: 52px;
+  border: 1px solid @border-subtle;
+  border-radius: 18px;
+  margin: 12px;
+  padding-top: 96px;
+  font-size: 16px;
+  font-weight: 600;
+  outline-style: none;
+  transition: background-color 160ms ease, border-color 160ms ease, color 160ms ease;
+}
+
+button:focus,
+button:hover {
+  background-color: @accent-soft;
+  border-color: @accent-border;
+  color: @ink-primary;
+}
+
+#lock {
+  background-image: image(url("/home/alii/.config/wlogout/icons/svg/lock.svg"));
+}
+
+#logout {
+  background-image: image(url("/home/alii/.config/wlogout/icons/svg/logout.svg"));
+}
+
+#suspend {
+  background-image: image(url("/home/alii/.config/wlogout/icons/svg/suspend.svg"));
+}
+
+#hibernate {
+  background-image: image(url("/home/alii/.config/wlogout/icons/svg/hibernate.svg"));
+}
+
+#reboot {
+  background-image: image(url("/home/alii/.config/wlogout/icons/svg/reboot.svg"));
+}
+
+#shutdown {
+  background-image: image(url("/home/alii/.config/wlogout/icons/svg/shutdown.svg"));
+}
+
+#shutdown:focus,
+#shutdown:hover {
+  background-color: alpha(@danger, 0.20);
+  border-color: alpha(@danger, 0.55);
+  color: @danger;
+}
+
+#reboot:focus,
+#reboot:hover {
+  background-color: rgba(251, 191, 36, 0.18);
+  border-color: rgba(251, 191, 36, 0.50);
+  color: #fbbf24;
+}

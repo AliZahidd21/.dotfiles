@@ -1,0 +1,26 @@
+/* Minimal Dark Monochrome GTK3 overrides (harmonized with SwayNC & Popups) */
+
+@define-color theme_bg_color #111214;
+@define-color theme_fg_color #e4e6e4;
+@define-color theme_base_color #151619;
+@define-color theme_text_color #e4e6e4;
+@define-color theme_selected_bg_color #797f76;
+@define-color theme_selected_fg_color #0c0d0e;
+@define-color insensitive_bg_color #131416;
+@define-color insensitive_fg_color #6e726d;
+@define-color borders rgba(208, 210, 207, 0.12);
+@define-color unfocused_borders rgba(208, 210, 207, 0.08);
+@define-color headerbar_bg_color #0e0f11;
+
+headerbar {
+  background-color: @headerbar_bg_color;
+  background-image: none;
+  border-bottom: 1px solid @borders;
+  box-shadow: none;
+}
+
+window,
+.background {
+  background-color: @theme_bg_color;
+  color: @theme_fg_color;
+}

@@ -1,0 +1,202 @@
+/* Minimal Obsidian Sage — Google Search Theme
+   Harmonized with GTK (#0e0f11 / #151619 / #e4e6e4 / #797f76 / #a7bfa3) & Lato */
+
+html:not(.rice-gsearch-off) {
+  --rice-bg: #0e0f11;
+  --rice-surface: #151619;
+  --rice-surface-2: #1a1c1f;
+  --rice-surface-hover: #212422;
+  --rice-fg: #e4e6e4;
+  --rice-fg-strong: #f2f4f2;
+  --rice-fg-muted: #8a8f88;
+  --rice-accent: #797f76;
+  --rice-link: #a7bfa3;
+  --rice-link-hover: #c5d9c2;
+  --rice-visited: #9f8fa8;
+  --rice-border: rgba(208, 210, 207, 0.11);
+  --rice-border-strong: rgba(208, 210, 207, 0.2);
+
+  /* Override Google's dark-mode surface & ink tokens */
+  --xhUGwc: var(--rice-bg) !important;
+  --COEmY: var(--rice-fg) !important;
+  --YLNNHc: var(--rice-fg-strong) !important;
+  --bbQxAb: #b7bbb5 !important;
+  --IXoxUe: var(--rice-fg-muted) !important;
+  --EpFNW: var(--rice-surface) !important;
+  --gS5jXb: var(--rice-border) !important;
+  --mXZkqc: var(--rice-border) !important;
+  --aPB6Ve: var(--rice-surface) !important;
+  --TSWZIb: var(--rice-surface-2) !important;
+  --JKqx2: var(--rice-link) !important;
+  --jINu6c: var(--rice-link) !important;
+  --cIJPtb: var(--rice-surface) !important;
+  --vZe0jb: #262926 !important;
+
+  background-color: var(--rice-bg) !important;
+  color-scheme: dark !important;
+}
+
+html:not(.rice-gsearch-off) body,
+html:not(.rice-gsearch-off) #main,
+html:not(.rice-gsearch-off) #cnt,
+html:not(.rice-gsearch-off) #rcnt,
+html:not(.rice-gsearch-off) #center_col,
+html:not(.rice-gsearch-off) #appbar,
+html:not(.rice-gsearch-off) #extabar,
+html:not(.rice-gsearch-off) #top_nav,
+html:not(.rice-gsearch-off) #hdtb,
+html:not(.rice-gsearch-off) #hdtb-msb,
+html:not(.rice-gsearch-off) #searchform,
+html:not(.rice-gsearch-off) #slim_appbar,
+html:not(.rice-gsearch-off) #botstuff,
+html:not(.rice-gsearch-off) #footcnt,
+html:not(.rice-gsearch-off) .sfbg,
+html:not(.rice-gsearch-off) .sfbgg,
+html:not(.rice-gsearch-off) .minidiv .sfbg,
+html:not(.rice-gsearch-off) header,
+html:not(.rice-gsearch-off) [role="banner"] {
+  background-color: var(--rice-bg) !important;
+  color: var(--rice-fg) !important;
+  font-family: "Lato", system-ui, -apple-system, sans-serif !important;
+}
+
+/* Subtle header divider */
+html:not(.rice-gsearch-off) .sfbg,
+html:not(.rice-gsearch-off) #hdtb,
+html:not(.rice-gsearch-off) #appbar {
+  border-color: var(--rice-border) !important;
+  box-shadow: none !important;
+}
+
+/* Left navigation rail (AI mode / search sidebar) */
+html:not(.rice-gsearch-off) nav[aria-label],
+html:not(.rice-gsearch-off) aside {
+  background-color: #0b0c0e !important;
+  border-color: var(--rice-border) !important;
+}
+
+/* Search box pill & autocomplete dropdown */
+html:not(.rice-gsearch-off) .RNNXgb,
+html:not(.rice-gsearch-off) form[role="search"] .RNNXgb,
+html:not(.rice-gsearch-off) .aajZCb,
+html:not(.rice-gsearch-off) .OBMEnb,
+html:not(.rice-gsearch-off) .sbfc .RNNXgb {
+  background-color: var(--rice-surface) !important;
+  border: 1px solid var(--rice-border) !important;
+  box-shadow: none !important;
+}
+
+html:not(.rice-gsearch-off) .RNNXgb:hover {
+  background-color: var(--rice-surface-2) !important;
+  border-color: var(--rice-border-strong) !important;
+}
+
+html:not(.rice-gsearch-off) .RNNXgb:focus-within {
+  background-color: var(--rice-surface-2) !important;
+  border-color: var(--rice-accent) !important;
+  box-shadow: 0 0 0 2px rgba(121, 127, 118, 0.18) !important;
+}
+
+html:not(.rice-gsearch-off) textarea[name="q"],
+html:not(.rice-gsearch-off) input[name="q"] {
+  color: var(--rice-fg-strong) !important;
+  caret-color: var(--rice-link) !important;
+}
+
+/* Suggestion hover */
+html:not(.rice-gsearch-off) .sbhl {
+  background-color: var(--rice-surface-hover) !important;
+}
+
+/* Cards, Knowledge Panel, AI Overview panels, Ask Anything bar, right-rail cards */
+html:not(.rice-gsearch-off) .kp-wholepage,
+html:not(.rice-gsearch-off) .I6TXqe,
+html:not(.rice-gsearch-off) .V3FYCf,
+html:not(.rice-gsearch-off) .wDYxhc,
+html:not(.rice-gsearch-off) .cUnQKe,
+html:not(.rice-gsearch-off) .mJ2Mod,
+html:not(.rice-gsearch-off) .dG2XIf,
+html:not(.rice-gsearch-off) .xpdopen,
+html:not(.rice-gsearch-off) .f6F9Be,
+html:not(.rice-gsearch-off) #fbar {
+  background-color: var(--rice-surface) !important;
+  border-color: var(--rice-border) !important;
+}
+
+/* Bottom floating "Ask anything" input box */
+html:not(.rice-gsearch-off) textarea[placeholder*="Ask"],
+html:not(.rice-gsearch-off) input[placeholder*="Ask"] {
+  color: var(--rice-fg-strong) !important;
+}
+
+/* Search result links & titles */
+html:not(.rice-gsearch-off) a:link,
+html:not(.rice-gsearch-off) a:link h3,
+html:not(.rice-gsearch-off) .yuRUbf a h3,
+html:not(.rice-gsearch-off) .LC20lb {
+  color: var(--rice-link) !important;
+}
+
+html:not(.rice-gsearch-off) a:hover,
+html:not(.rice-gsearch-off) a:hover h3,
+html:not(.rice-gsearch-off) .LC20lb:hover {
+  color: var(--rice-link-hover) !important;
+}
+
+html:not(.rice-gsearch-off) a:visited,
+html:not(.rice-gsearch-off) a:visited h3 {
+  color: var(--rice-visited) !important;
+}
+
+/* Snippets, URLs, breadcrumbs */
+html:not(.rice-gsearch-off) .VwiC3b,
+html:not(.rice-gsearch-off) .MUxGbd {
+  color: #b7bbb5 !important;
+}
+
+html:not(.rice-gsearch-off) cite,
+html:not(.rice-gsearch-off) .TbwUpd,
+html:not(.rice-gsearch-off) .qLRx3b,
+html:not(.rice-gsearch-off) .ylgVCe {
+  color: var(--rice-fg-muted) !important;
+}
+
+/* Code blocks inside AI Overview / results */
+html:not(.rice-gsearch-off) pre,
+html:not(.rice-gsearch-off) code {
+  font-family: "JetBrainsMono Nerd Font", "JetBrains Mono", monospace !important;
+  background-color: #121316 !important;
+  border-color: var(--rice-border) !important;
+}
+
+/* Active navigation tab underline */
+html:not(.rice-gsearch-off) [aria-current="page"],
+html:not(.rice-gsearch-off) [aria-selected="true"] {
+  color: var(--rice-fg-strong) !important;
+  border-bottom-color: var(--rice-link) !important;
+}
+
+/* Selection highlight (matches Kitty MinimalMahoraga) */
+html:not(.rice-gsearch-off) ::selection {
+  background: #3c413b !important;
+  color: #f2f4f2 !important;
+}
+
+/* Subtle dark scrollbar */
+html:not(.rice-gsearch-off)::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+html:not(.rice-gsearch-off)::-webkit-scrollbar-track {
+  background: var(--rice-bg);
+}
+
+html:not(.rice-gsearch-off)::-webkit-scrollbar-thumb {
+  background: #262926;
+  border-radius: 4px;
+}
+
+html:not(.rice-gsearch-off)::-webkit-scrollbar-thumb:hover {
+  background: var(--rice-accent);
+}
