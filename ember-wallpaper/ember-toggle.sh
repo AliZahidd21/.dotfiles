@@ -68,10 +68,21 @@ save_previous_wallpaper() {
         fi
     fi
     if pgrep -x swww-daemon >/dev/null && command -v swww >/dev/null 2>&1; then
-        local img
-        img=$(swww query 2>/dev/null | sed -n 's/.*currently displaying: image: //p' | head -n1 || true)
-        if [[ -n "$img" && -f "$img" ]]; then
-            printf 'swww:%s\n' "$img" > "$STATE_FILE"
+        local img=""
+        for _ in $(seq 1 10); do
+            img=$(swww query 2>/dev/null | sed -n 's/.*currently displaying: image: //p' | head -n1 || true)
+            if [[ -n "$img" && -f "$img" ]]; then
+                printf 'swww:%s\n' "$img" > "$STATE_FILE"
+                return
+            fi
+            sleep 0.1
+        done
+    fi
+    if [[ ! -f "$STATE_FILE" ]]; then
+        local rofi_wp
+        rofi_wp=$(readlink -f "$HOME/.config/rofi/.current_wallpaper" 2>/dev/null || true)
+        if [[ -n "$rofi_wp" && -f "$rofi_wp" ]]; then
+            printf 'swww:%s\n' "$rofi_wp" > "$STATE_FILE"
             return
         fi
     fi
@@ -128,7 +139,10 @@ stop_ember() {
     if [[ "$mode" == "swww" && -f "$target" ]]; then
         if ! pgrep -x swww-daemon >/dev/null; then
             nohup setsid swww-daemon --format xrgb >/dev/null 2>&1 </dev/null &
-            sleep 0.3
+            for _ in $(seq 1 20); do
+                swww query >/dev/null 2>&1 && break
+                sleep 0.1
+            done
         fi
         swww img "$target" --transition-type fade --transition-duration 0.4 >/dev/null 2>&1 || true
         echo "Stopped ember-wallpaper and restored swww wallpaper: $target"

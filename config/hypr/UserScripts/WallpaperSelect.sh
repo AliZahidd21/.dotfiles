@@ -45,6 +45,7 @@ rofi_override="element-icon{size:${adjusted_icon_size}%;}"
 
 # Kill existing wallpaper daemons for video
 kill_wallpaper_for_video() {
+  pkill -x ember-wallpaper 2>/dev/null || true
   swww kill 2>/dev/null
   pkill mpvpaper 2>/dev/null
   pkill swaybg 2>/dev/null
@@ -53,6 +54,7 @@ kill_wallpaper_for_video() {
 
 # Kill existing wallpaper daemons for image
 kill_wallpaper_for_image() {
+  pkill -x ember-wallpaper 2>/dev/null || true
   pkill mpvpaper 2>/dev/null
   pkill swaybg 2>/dev/null
   pkill hyprpaper 2>/dev/null
@@ -180,6 +182,10 @@ apply_image_wallpaper() {
 
   swww img -o "$focused_monitor" "$image_path" $SWWW_PARAMS
 
+  # Record selected wallpaper for battery/Ember restore
+  mkdir -p "$HOME/.cache"
+  printf 'swww:%s\n' "$image_path" > "$HOME/.cache/ember-prev-wallpaper"
+
   # Run additional scripts (pass the image path to avoid cache race conditions)
   "$SCRIPTSDIR/WallustSwww.sh" "$image_path"
   sleep 2
@@ -201,6 +207,10 @@ apply_video_wallpaper() {
 
   # Apply video wallpaper using mpvpaper
   mpvpaper '*' -o "load-scripts=no no-audio --loop" "$video_path" &
+
+  # Record selected wallpaper for battery/Ember restore
+  mkdir -p "$HOME/.cache"
+  printf 'mpvpaper:%s\n' "$video_path" > "$HOME/.cache/ember-prev-wallpaper"
 
   # Use a frame from the video so wallust can update Waybar/Rofi/Hyprland colors
   local video_name

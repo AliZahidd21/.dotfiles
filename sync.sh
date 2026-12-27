@@ -80,6 +80,7 @@ for d in "${CONFIG_DIRS[@]}"; do
 done
 
 CONFIG_FILES=(
+    chrome-flags.conf
     starship.toml
     dolphinrc
     kdeglobals
@@ -91,6 +92,13 @@ CONFIG_FILES=(
 for f in "${CONFIG_FILES[@]}"; do
     copy_file_if_exists "$HOME_DIR/.config/$f" "$REPO_DIR/config/$f"
 done
+
+# Selected autostart overrides & systemd user service masks
+copy_file_if_exists "$HOME_DIR/.config/autostart/localsearch-3.desktop" "$REPO_DIR/config/autostart/localsearch-3.desktop"
+if [[ -L "$HOME_DIR/.config/systemd/user/swaync.service" || -f "$HOME_DIR/.config/systemd/user/swaync.service" ]]; then
+    mkdir -p "$REPO_DIR/config/systemd/user"
+    cp -a "$HOME_DIR/.config/systemd/user/swaync.service" "$REPO_DIR/config/systemd/user/swaync.service"
+fi
 
 # Prune caches, runtime files, and machine-specific noise from copied ~/.config
 rm -f  "$REPO_DIR/config/btop/btop.log"
@@ -146,15 +154,18 @@ if [[ -d "$HOME_DIR/Pictures/wallpapers" ]]; then
     rm -f "$REPO_DIR/wallpapers/Cooltropolis_4k.mp4" "$REPO_DIR/wallpapers/itadori-yuji.mp4"
 fi
 
-log "Syncing system configs (SDDM, GRUB, keyd, cursors)..."
+log "Syncing system configs (SDDM, GRUB, keyd, TLP, cursors)..."
 rm -rf "$REPO_DIR/system"
 mkdir -p "$REPO_DIR/system/etc/default" "$REPO_DIR/system/etc/keyd" \
+         "$REPO_DIR/system/etc/tlp.d" \
          "$REPO_DIR/system/sddm/themes" "$REPO_DIR/system/grub/themes" \
          "$REPO_DIR/system/icons"
 
 copy_file_if_exists "/etc/sddm.conf" "$REPO_DIR/system/etc/sddm.conf"
 copy_file_if_exists "/etc/default/grub" "$REPO_DIR/system/etc/default/grub"
 copy_file_if_exists "/etc/keyd/default.conf" "$REPO_DIR/system/etc/keyd/default.conf"
+copy_file_if_exists "/etc/tlp.d/01-custom.conf" "$REPO_DIR/system/etc/tlp.d/01-custom.conf"
+[[ -f "/etc/systemd/zram-generator.conf" ]] && copy_file_if_exists "/etc/systemd/zram-generator.conf" "$REPO_DIR/system/etc/systemd/zram-generator.conf"
 
 copy_clean_dir "/usr/share/icons/LyraB-cursors" "$REPO_DIR/system/icons/LyraB-cursors"
 copy_clean_dir "/usr/share/sddm/themes/silent" "$REPO_DIR/system/sddm/themes/silent"

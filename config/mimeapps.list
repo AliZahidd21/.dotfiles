@@ -16,6 +16,7 @@ application/x-remmina=org.remmina.Remmina.desktop
 x-scheme-handler/codex=chatgpt.desktop
 x-scheme-handler/claude=com.anthropic.Claude.desktop
 x-scheme-handler/openclaw=openclaw-desktop-handler.desktop
+text/plain=com.microsoft.VSCode.desktop
 
 [Added Associations]
 application/x-executable=com.google.Chrome.desktop;
@@ -24,7 +25,7 @@ text/markdown=com.microsoft.VSCode.desktop;nvim.desktop;org.xfce.mousepad.deskto
 text/x-python=code.desktop;org.xfce.mousepad.desktop;
 image/png=org.gnome.Loupe.desktop;code.desktop;display-im7.q16.desktop;swappy.desktop;
 text/x-csrc=org.xfce.mousepad.desktop;
-text/plain=com.google.Chrome.desktop;org.xfce.mousepad.desktop;
+text/plain=com.google.Chrome.desktop;org.xfce.mousepad.desktop;com.microsoft.VSCode.desktop;
 application/yaml=code.desktop;snap-mc-installer_mc-installer.desktop;
 application/x-ipynb+json=code.desktop;org.xfce.mousepad.desktop;com.google.Chrome.desktop;
 application/schema+json=org.xfce.mousepad.desktop;

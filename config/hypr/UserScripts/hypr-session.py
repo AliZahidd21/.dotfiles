@@ -900,17 +900,26 @@ def cmd_restore(dry_run: bool = False, wait_startup: bool = False) -> int:
                 print(f"  [SKIP already open] {cls} -> {shlex.join(cmd)}")
             continue
 
+        def _lua_str(s: str) -> str:
+            escaped = (
+                s.replace("\\", "\\\\")
+                .replace('"', '\\"')
+                .replace("\n", "\\n")
+                .replace("\r", "\\r")
+            )
+            return f'"{escaped}"'
+
         cmd_str = shlex.join(cmd)
         if isinstance(ws, int) and ws > 0:
-            dispatch_arg = f"[workspace {ws} silent] {cmd_str}"
+            lua_exec = f'hl.exec_cmd({_lua_str(cmd_str)}, {{ workspace = "{ws} silent" }})'
         else:
-            dispatch_arg = cmd_str
+            lua_exec = f"hl.exec_cmd({_lua_str(cmd_str)})"
 
         if dry_run:
-            print(f"  hyprctl dispatch exec {shlex.quote(dispatch_arg)}")
+            print(f"  hyprctl eval {shlex.quote(lua_exec)}")
         else:
-            log(f"restore: launching {dispatch_arg}")
-            run_cmd(["hyprctl", "dispatch", "exec", dispatch_arg], timeout=5.0)
+            log(f"restore: launching {lua_exec}")
+            run_cmd(["hyprctl", "eval", lua_exec], timeout=5.0)
             launched += 1
             # Give Chrome a tiny extra beat so subsequent profiles / PWAs join its singleton cleanly
             stagger = 1.2 if cls_lower.startswith(("google-chrome", "chrome-")) else LAUNCH_STAGGER_SECONDS
@@ -918,10 +927,11 @@ def cmd_restore(dry_run: bool = False, wait_startup: bool = False) -> int:
 
     active_ws = session.get("active_workspace")
     if isinstance(active_ws, int) and active_ws > 0:
+        lua_ws = f"hl.dsp.focus({{ workspace = {active_ws} }})"
         if dry_run:
-            print(f"  hyprctl dispatch workspace {active_ws}")
+            print(f"  hyprctl dispatch {shlex.quote(lua_ws)}")
         elif launched > 0:
-            run_cmd(["hyprctl", "dispatch", "workspace", str(active_ws)], timeout=3.0)
+            run_cmd(["hyprctl", "dispatch", lua_ws], timeout=3.0)
 
     return 0
 

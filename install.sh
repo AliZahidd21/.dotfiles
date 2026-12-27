@@ -86,7 +86,16 @@ if [[ "$DO_USER" -eq 1 ]]; then
     run mkdir -p "$HOME/.config"
     for item in "$REPO_DIR"/config/*; do
         [[ -e "$item" ]] || continue
-        install_item "$item" "$HOME/.config/$(basename "$item")"
+        base="$(basename "$item")"
+        # Merge selective subdirectories instead of replacing the entire target dir
+        if [[ "$base" == "autostart" || "$base" == "systemd" ]]; then
+            while IFS= read -r -d '' f; do
+                rel="${f#"$REPO_DIR/config/"}"
+                install_item "$f" "$HOME/.config/$rel"
+            done < <(find "$item" \( -type f -o -type l \) -print0)
+        else
+            install_item "$item" "$HOME/.config/$base"
+        fi
     done
 
     log "Installing ~/.local/share assets..."
@@ -139,12 +148,14 @@ if [[ "$DO_WALLPAPERS" -eq 1 ]]; then
 fi
 
 if [[ "$DO_SYSTEM" -eq 1 ]]; then
-    log "Installing system-level configs (SDDM, GRUB, keyd, cursors) with sudo..."
-    run sudo mkdir -p /etc/keyd /usr/share/sddm/themes /boot/grub/themes /usr/share/icons
+    log "Installing system-level configs (SDDM, GRUB, keyd, TLP, cursors) with sudo..."
+    run sudo mkdir -p /etc/keyd /etc/tlp.d /etc/systemd /usr/share/sddm/themes /boot/grub/themes /usr/share/icons
 
     [[ -f "$REPO_DIR/system/etc/sddm.conf" ]] && run sudo cp -a "$REPO_DIR/system/etc/sddm.conf" /etc/sddm.conf
     [[ -f "$REPO_DIR/system/etc/keyd/default.conf" ]] && run sudo cp -a "$REPO_DIR/system/etc/keyd/default.conf" /etc/keyd/default.conf
     [[ -f "$REPO_DIR/system/etc/default/grub" ]] && run sudo cp -a "$REPO_DIR/system/etc/default/grub" /etc/default/grub
+    [[ -f "$REPO_DIR/system/etc/tlp.d/01-custom.conf" ]] && run sudo cp -a "$REPO_DIR/system/etc/tlp.d/01-custom.conf" /etc/tlp.d/01-custom.conf
+    [[ -f "$REPO_DIR/system/etc/systemd/zram-generator.conf" ]] && run sudo cp -a "$REPO_DIR/system/etc/systemd/zram-generator.conf" /etc/systemd/zram-generator.conf
 
     [[ -d "$REPO_DIR/system/icons/LyraB-cursors" ]] && run sudo cp -a "$REPO_DIR/system/icons/LyraB-cursors" /usr/share/icons/
     [[ -d "$REPO_DIR/system/sddm/themes/silent" ]] && run sudo cp -a "$REPO_DIR/system/sddm/themes/silent" /usr/share/sddm/themes/

@@ -4,8 +4,10 @@
 from __future__ import annotations
 
 import re
+import shutil
 import subprocess
 import sys
+import time
 from dataclasses import dataclass
 
 from gi.repository import GLib, Gtk, Pango
@@ -187,16 +189,36 @@ class BluetoothPopup(PopupApp):
             self.status_lbl.add_css_class("error")
         self.status_lbl.set_visible(True)
 
+    def _set_power(self, state: bool) -> tuple[int, str, str]:
+        if state:
+            rfkill = shutil.which("rfkill") or "/usr/sbin/rfkill"
+            rc_rf, _, _ = run_cmd([rfkill, "unblock", "bluetooth"])
+            if rc_rf == 0:
+                time.sleep(0.3)
+            res = run_cmd(["bluetoothctl", "power", "on"])
+            if res[0] != 0:
+                time.sleep(0.5)
+                res = run_cmd(["bluetoothctl", "power", "on"])
+            return res
+        return run_cmd(["bluetoothctl", "power", "off"])
+
     def _on_power_toggled(self, _sw: Gtk.Switch, state: bool) -> bool:
         if self._updating_switch:
             return False
         if not state:
             self._stop_scan()
         self._set_status("Turning Bluetooth on…" if state else "Turning Bluetooth off…")
-        run_async(
-            lambda: run_cmd(["bluetoothctl", "power", "on" if state else "off"]),
-            lambda _r: (self._set_status(""), self.refresh()),
-        )
+
+        def _done(res: tuple[int, str, str]) -> None:
+            rc, out, err = res
+            if rc != 0:
+                msg = (err or out or "Failed to toggle Bluetooth").strip().splitlines()[-1]
+                self._set_status(msg, error=True)
+            else:
+                self._set_status("")
+            self.refresh()
+
+        run_async(lambda: self._set_power(state), _done)
         return False
 
     def _toggle_scan(self) -> None:

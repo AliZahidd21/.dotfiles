@@ -243,14 +243,14 @@
 # for wallust
 gradient = 1
 gradient_count = 8
-gradient_color_1 = '#50504F'
-gradient_color_2 = '#20211C'
-gradient_color_3 = '#20211C'
-gradient_color_4 = '#565B53'
-gradient_color_5 = '#B4B7B2'
-gradient_color_6 = '#53564F'
-gradient_color_7 = '#73796F'
-gradient_color_8 = '#B4B7B2'
+gradient_color_1 = '#515250'
+gradient_color_2 = '#20221D'
+gradient_color_3 = '#20221D'
+gradient_color_4 = '#3F413D'
+gradient_color_5 = '#B4B6B2'
+gradient_color_6 = '#51544E'
+gradient_color_7 = '#545751'
+gradient_color_8 = '#B4B6B2'
 
 
 [smoothing]

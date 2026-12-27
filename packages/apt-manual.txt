@@ -33,6 +33,7 @@ cmake-extras
 code
 composer
 console-setup
+containerd.io
 coreutils
 cpio
 cppcheck
@@ -58,8 +59,9 @@ docbook5-xml
 docbook-xsl-ns
 doc-debian
 docker-buildx-plugin
+docker-ce
+docker-ce-cli
 docker-compose-plugin
-docker.io
 dosfstools
 doxygen
 dpkg
@@ -119,6 +121,10 @@ gzip
 hostname
 htop
 hwdata
+hypridle
+hyprland
+hyprlock
+hyprpolkitagent
 i965-va-driver
 i965-va-driver:i386
 ifupdown
@@ -269,7 +275,6 @@ libpam-runtime
 libpam-systemd
 libpcre2-8-0
 libpipewire-0.3-0t64
-libpipewire-0.3-0t64:i386
 libpipewire-0.3-dev
 libpixman-1-dev
 libpng-dev
@@ -292,7 +297,6 @@ libsdl2-dev
 libseat-dev
 libseccomp2
 libselinux1
-libselinux1-dev
 libsemanage2
 libsemanage-common
 libsepol2
@@ -442,7 +446,6 @@ ncurses-term
 netbase
 netcat-traditional
 network-manager
-network-manager-gnome
 nftables
 ninja-build
 nodejs
@@ -502,6 +505,7 @@ qt6-wayland-private-dev
 readline-common
 reportbug
 ripgrep
+rofi
 rustdesk
 scdoc
 sddm
@@ -527,6 +531,7 @@ task-english
 task-laptop
 tasksel
 texlive-latex-base
+thermald
 tk-dev
 tlp
 tlp-rdw
@@ -546,7 +551,6 @@ vim-common
 vim-tiny
 virtiofsd
 virt-manager
-virtualbox-7.2
 vulkan-tools
 vulkan-utility-libraries-dev
 vulkan-validationlayers
@@ -568,6 +572,7 @@ xclip
 xdg-desktop-portal
 xdg-desktop-portal-gnome
 xdg-desktop-portal-gtk
+xdg-desktop-portal-hyprland
 xdg-utils
 xsltproc
 xterm

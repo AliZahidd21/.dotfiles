@@ -17,7 +17,7 @@ ORIG_BLUR_SIZE=$(hyprctl -j getoption decoration:blur:size 2>/dev/null | python3
 ORIG_BLUR_PASSES=$(hyprctl -j getoption decoration:blur:passes 2>/dev/null | python3 -c "import sys,json; print(json.load(sys.stdin).get('int', 2))" 2>/dev/null || echo 2)
 
 cleanup() {
-    hyprctl keyword unbind ", space" >/dev/null 2>&1 || true
+    hyprctl eval 'hl.unbind("space")' >/dev/null 2>&1 || true
     if [ -n "$OVERLAY_PID" ] && kill -0 "$OVERLAY_PID" 2>/dev/null; then
         kill "$OVERLAY_PID" 2>/dev/null
         sleep 0.05
@@ -25,16 +25,16 @@ cleanup() {
         wait "$OVERLAY_PID" 2>/dev/null || true
     fi
     pkill -f '[L]ockBlurOverlay.py' 2>/dev/null || true
-    hyprctl --batch "keyword decoration:blur:size $ORIG_BLUR_SIZE ; keyword decoration:blur:passes $ORIG_BLUR_PASSES" >/dev/null 2>&1
+    hyprctl eval "hl.config({ decoration = { blur = { size = $ORIG_BLUR_SIZE, passes = $ORIG_BLUR_PASSES } } })" >/dev/null 2>&1
 }
 trap cleanup EXIT INT TERM
 
 # Slightly stronger frosted-glass blur while locked (restored on unlock)
-hyprctl --batch "keyword decoration:blur:size 10 ; keyword decoration:blur:passes 3" >/dev/null 2>&1
+hyprctl eval 'hl.config({ decoration = { blur = { size = 10, passes = 3 } } })' >/dev/null 2>&1
 
 # Swallow the first Spacebar press on the lock screen so pressing Space before
 # typing your password doesn't insert a leading space, then unbind itself
-hyprctl keyword bindl ', space, exec, hyprctl keyword unbind ", space"' >/dev/null 2>&1
+hyprctl eval 'hl.bind("space", function() hl.unbind("space") end, { locked = true })' >/dev/null 2>&1
 
 # Launch fullscreen blur overlay beneath hyprlock
 python3 "$OVERLAY_SCRIPT" --alpha 0.38 >/dev/null 2>&1 &

@@ -2,6 +2,7 @@
 JetBrainsMonoNerd
 
 # All installed font families (fc-list)
+Adwaita Sans
 C059
 Cantarell
 D050000L
@@ -19,6 +20,16 @@ Fira Code,Fira Code Medium
 Fira Code,Fira Code Retina
 Fira Code,Fira Code SemiBold
 FontAwesome
+Font Awesome 5 Brands Regular
+Font Awesome 5 Free Regular
+Font Awesome 5 Free Solid
+Font Awesome 6 Brands Regular
+Font Awesome 6 Free Regular
+Font Awesome 6 Free Solid
+Font Awesome 7 Brands Regular
+Font Awesome 7 Free Regular
+Font Awesome 7 Free Solid
+Font Awesome v4 Compatibility Regular
 FreeMono
 FreeSans
 FreeSerif
@@ -839,6 +850,7 @@ Noto Serif Thai
 Noto Serif Tibetan
 Noto Serif Yezidi
 Noto Traditional Nushu
+OpenSymbol
 P052
 Quicksand
 Quicksand Light
@@ -879,6 +891,22 @@ Roboto,Roboto Black
 Roboto,Roboto Light
 Roboto,Roboto Medium
 Roboto,Roboto Thin
+Roboto Slab
+Roboto Slab,Roboto Slab Black
+Roboto Slab,Roboto Slab ExtraBold
+Roboto Slab,Roboto Slab ExtraLight
+Roboto Slab,Roboto Slab Light
+Roboto Slab,Roboto Slab Medium
+Roboto Slab,Roboto Slab SemiBold
+Roboto Slab,Roboto Slab Thin
+Roboto Slab SC
+Roboto Slab SC,Roboto Slab SC Black
+Roboto Slab SC,Roboto Slab SC ExtraBold
+Roboto Slab SC,Roboto Slab SC ExtraLight
+Roboto Slab SC,Roboto Slab SC Light
+Roboto Slab SC,Roboto Slab SC Medium
+Roboto Slab SC,Roboto Slab SC SemiBold
+Roboto Slab SC,Roboto Slab SC Thin
 Standard Symbols PS
 URW Bookman
 URW Gothic
